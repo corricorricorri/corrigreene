@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-grid="color">
+<head>
+<meta charset="utf-8">
+<title>Corri Greene</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Corri Greene. Graphic design, art direction and consultation.">
+<link rel="canonical" href="https://corrigreene.com/">
+<!-- What shows when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corri Greene">
+<meta property="og:description" content="Graphic design, art direction and consultation.">
+<meta property="og:url" content="https://corrigreene.com/">
+<meta property="og:image" content="https://corrigreene.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Inter Tight";src:url(inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Type system: one size, one weight, sentence case. Numbers and section labels sit in [brackets]; labels and the name are caps.
+   Helvetica Neue is the portfolio's own face; Inter Tight stands in where it isn't installed */
+:root{color-scheme:light;--bg:#fff;--ink:#141213;--soft:#767474;--line:#dcdad9;--gap:clamp(8px,.85vw,14px);--pad:clamp(16px,.85vw,14px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);--t:clamp(13px,.92vw,17px);font:400 var(--t)/1.25 "Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;letter-spacing:0;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+h1,h2,h3,p,ul,figure{margin:0;padding:0;font:inherit;letter-spacing:inherit}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;width:100%;height:auto;background:#f0f0ef}
+.soft{color:var(--soft)}
+section[hidden]{display:none}
+.in{animation:in .35s ease-out}
+@keyframes in{from{opacity:0}}
+@media(max-width:640px){body{--t:14px}}
+.lab{color:var(--soft);text-transform:uppercase}.lab::before{content:"["}.lab::after{content:"]"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--bg);padding-inline:var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+header a{display:inline-flex;align-items:center;min-height:46px;white-space:nowrap}
+header a:not(.mark):hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.mark{grid-column:span 3;justify-self:start}
+.mark b{font-weight:inherit;white-space:pre}
+.mark i{font-style:normal;font-size:0;transition:font-size .12s linear calc(var(--n)*.025s)}
+/* The R's run out on hover with a mouse. On phones and tablets they run out while the page is moving (see "the name" in the script) */
+@media(hover:hover) and (min-width:641px){.mark:hover i,.mark:focus-visible i{font-size:1em}}
+.run .mark i{font-size:1em}
+header p{grid-column:span 5;align-self:center}
+nav{grid-column:span 4;display:flex;justify-content:space-between}
+@media(max-width:1000px){header p{display:none}nav{grid-column:span 7}.mark{grid-column:span 5}}
+@media(max-width:640px){header{display:flex;justify-content:space-between;gap:12px}nav{gap:12px;position:absolute;top:0;right:var(--pad);transition:opacity .16s linear .26s}
+.run nav{opacity:0;pointer-events:none;transition:opacity .1s linear}
+.mark i{letter-spacing:var(--ls,0);transition:font-size .1s linear calc(var(--n)*.012s)}}
+@media(max-width:379px){nav{gap:8px}}
+</style>
+<header>
+  <a class="mark" href="#work" aria-label="Corri Greene, all work"><b>CORR<i style="--n:0">R</i><i style="--n:1">R</i><i style="--n:2">R</i><i style="--n:3">R</i><i style="--n:4">R</i><i style="--n:5">R</i><i style="--n:6">R</i><i style="--n:7">R</i>I GREENE</b></a>
+  <p>Graphic design, art direction &amp; consultation</p>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#index">Index</a><a href="#blog">Blog</a><a href="#info">Info</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="main">
+<style>
+.grid{padding:4px var(--pad) clamp(56px,7vw,120px);display:grid;gap:clamp(28px,3vw,48px)}
+.three{display:grid;grid-template-columns:var(--c);gap:var(--gap);align-items:start}
+.lede{display:none;padding:4px var(--pad) 20px}
+@media(max-width:1000px){.lede{display:block}}
+.tile{display:block}
+.tile span{display:flex;justify-content:space-between;gap:10px;padding-top:9px}
+.tile em{font-style:normal;font-variant-numeric:tabular-nums}
+/* Work grid: set data-grid on <html> to "color" or "gray".
+   color: everything in color, and hovering one image turns the others gray. gray: everything gray, and hovering one brings its color in. */
+:root{--quiet:grayscale(1) opacity(.76);--full:grayscale(0) opacity(1)}
+[data-grid=gray] .tile img,[data-grid=gray] .peek img{filter:var(--quiet)}
+[data-grid=gray] .tile:focus-visible img,[data-grid=gray] .tile.lit img,[data-grid=gray] .index:has(.list a:focus-visible) .peek img{filter:var(--full)}
+@media(hover:hover){.tile img{transition:filter .45s ease}
+[data-grid=gray] .tile:hover img,[data-grid=gray] .index:has(.list a:hover) .peek img{filter:var(--full)}
+[data-grid=color] .grid:has(.tile:hover) .tile:not(:hover) img{filter:var(--quiet)}}
+@media(max-width:640px){.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.three .wide{grid-column:span 2}}
+</style>
+<section id="v-work" data-view="work" aria-label="Work"><p class="lede">Graphic design,<br>art direction &amp; consultation</p><div class="grid" id="grid"></div></section>
+
+<style>
+.index{padding:4px var(--pad) 72px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.list{grid-column:span 8}
+.list a{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gap);padding-block:7px;transition:color .15s}
+.list em{font-style:normal;font-variant-numeric:tabular-nums}
+.list span:nth-child(n+2){grid-column:span 2}.list span:last-child{grid-column:span 3}
+@media(hover:hover){.list:hover a{color:#b4b1b0}.list a:hover{color:var(--ink)}}
+.peek{grid-column:span 4;position:sticky;top:60px;display:grid}
+.peek img{grid-area:1/1;width:auto;max-width:100%;max-height:calc(100vh - 140px);justify-self:end;opacity:0}
+.peek img.on{opacity:1}
+@media(max-width:640px){.list{grid-column:span 12}.list a{grid-template-columns:2.6em minmax(0,1fr) minmax(0,1.1fr);padding-block:13px}.list span:nth-child(n+2),.list span:last-child{grid-column:auto}.list span:last-child{display:none}.peek{display:none}}
+</style>
+<section id="v-index" data-view="index" aria-label="Index" hidden><div class="index"><ul class="list" id="list"></ul><div class="peek" id="peek" aria-hidden="true"></div></div></section>
+
+<style>
+/* Blog: the Index list, with room for longer titles */
+.blog .list span:nth-child(2){grid-column:span 4}
+.blog .out{grid-column:2/-1;justify-self:start;margin-top:14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;text-decoration-color:#b4b1b0}
+.blog .out:hover{text-decoration-color:currentColor}
+@media(max-width:640px){.blog .list a{grid-template-columns:2.9em minmax(0,1fr) auto}.blog .list span:nth-child(2){grid-column:auto}.blog .list span:last-child{display:block;color:var(--soft)}.blog .out{grid-column:1/-1;margin-left:calc(2.9em + var(--gap))}}
+</style>
+<section id="v-blog" data-view="blog" aria-label="Blog" hidden><div class="index blog"><ul class="list" id="posts"></ul><a class="out" href="https://corricorricorri.com/">corricorricorri.com</a></div></section>
+
+<style>
+.info{padding:12px var(--pad) 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4vw,64px) var(--gap)}
+.say{grid-column:span 7;max-width:58em;padding-right:1em}.say p+p{padding-top:.9em}
+.col{grid-column:span 2}.col:nth-of-type(2){grid-column:9/span 2}
+.info h2{padding-bottom:.9em}.say a{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;text-decoration-color:#b4b1b0}.say a:hover{text-decoration-color:currentColor}
+.info img{grid-column:1/-1}
+@media(max-width:900px){.say{grid-column:1/-1}.col,.col:nth-of-type(2){grid-column:span 6}}
+</style>
+<section id="v-info" data-view="info" aria-label="Info" hidden><div class="info">
+  <div class="say"><h2 class="lab">About</h2><p>Corri Greene is a designer working across graphic design, art direction and consultation.</p><p>This is selected work from 2019 to 2025: identities, editorial, campaigns and interactive projects, made directly with clients and alongside Wieden+Kennedy Portland, AWGE, Canyon Design, Arthur Jafa and Mike Meiré.</p><p>Alongside client work, Corri writes and interviews at <a href="https://corricorricorri.com/">corricorricorri.com</a>, <a href="https://www.032c.com/blogs/art/belief-over-consensus-talking-to-ebony-l-haynes">032c</a> and <a href="https://glasstire.com/2026/11/10/review-cooking-with-bruce-or-whatever-you-want/">Glasstire</a>.</p></div>
+  <div class="col"><h2 class="lab">Services</h2><ul><li>Graphic design</li><li>Art direction</li><li>Consultation</li></ul></div>
+  <div class="col"><h2 class="lab">Select clients</h2><ul><li>Nike</li><li>SunHaus</li><li>032c</li><li>Satyourday Radio</li><li>Parks Coffee</li><li>MTV</li><li>Netflix</li><li>Mizzen+Main</li><li>Formula 1</li><li>Penguin Books</li></ul></div>
+  <img src="img/portrait-1900.webp" srcset="img/portrait-800.webp 800w,img/portrait-1900.webp 1900w" sizes="100vw" width="1900" height="1150" loading="lazy" alt="Portrait of a man with curly dark hair and a beard, arms crossed, in a black T-shirt against a pale wall">
+</div></section>
+
+<style>
+#v-contact:not([hidden]){flex:1;display:flex;flex-direction:column;padding:12px var(--pad) 0}
+.reach{display:grid;gap:2px;justify-items:start}.reach h2{padding-bottom:.9em}
+.reach a:hover{text-decoration:underline;text-underline-offset:.3em}
+[data-view=contact] footer a{visibility:hidden}
+</style>
+<section id="v-contact" data-view="contact" aria-label="Contact" hidden>
+  <div class="reach"><h2 class="lab">Contact</h2><a href="mailto:studio@corrigreene.com">studio@corrigreene.com</a><a href="https://www.instagram.com/corricorricorri/" aria-label="Instagram, @corricorricorri">@corricorricorri</a></div>
+</section>
+
+<style>
+.proj{padding:0 var(--pad) clamp(48px,6vw,96px)}
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px var(--gap);padding:clamp(16px,1.5vw,30px) 0 clamp(22px,1.6vw,30px);align-items:start}
+.head>*:nth-child(1){grid-column:span 1}
+.head h1{grid-column:span 2}
+.head>*:nth-child(3){grid-column:span 5;max-width:36em}
+.head>*:nth-child(4){grid-column:span 2}
+.head>*:nth-child(5){grid-column:span 2;text-align:right}
+.rows{display:grid;gap:var(--gap)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+.cell{grid-column:span var(--s);display:grid;gap:var(--gap)}
+figcaption{color:var(--soft);padding:8px 0 2px;max-width:38em;text-wrap:balance}
+.txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px clamp(16px,2vw,32px);padding:10px 0 clamp(24px,3vw,44px)}
+.txt h2{padding-bottom:.55em}
+.txt p{line-height:1.34;max-width:42em}
+.next{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px,6vw,96px)}
+.next a{min-height:44px;display:flex;align-items:end;gap:1.2em}
+.next a:hover{text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:900px){.head>*:nth-child(1){grid-column:span 1}.head h1{grid-column:span 11}.head>*:nth-child(n+3){grid-column:2/-1;text-align:left}}
+@media(max-width:640px){.cell{grid-column:1/-1}.cell[style="--s:3"]{grid-column:span 6}.head{column-gap:0;grid-template-columns:2.7em repeat(11,minmax(0,1fr))}}
+footer{padding:18px var(--pad) 14px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+footer a{grid-column:span 4}footer p{grid-column:span 4}footer p:last-child{text-align:right}
+footer a:hover{text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:640px){footer{display:flex;justify-content:space-between;gap:12px}footer p:nth-child(2){display:none}}
+</style>
+<div id="projects"></div>
+</main>
+
+<footer><a href="mailto:studio@corrigreene.com">studio@corrigreene.com</a><p>corrigreene.com</p><p>© 2026</p></footer>
+
+<script src="projects.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const num=i=>`[${String(i+1).padStart(2,'0')}]`;
+// one responsive image; IMG holds [widths, height at the largest width]
+const pic=(k,share,alt,eager)=>{const[w,h]=IMG[k],big=w[w.length-1];
+  return `<img src="img/${k}-${big}.webp" srcset="${w.map(x=>`img/${k}-${x}.webp ${x}w`).join(',')}" sizes="(max-width:640px) ${share<.5&&eager!==undefined?50:100}vw,${Math.round(share*100)}vw" width="${big}" height="${h}" alt="${alt}"${eager?'':' loading="lazy"'} decoding="async">`};
+const cols=a=>a.map(n=>`minmax(0,${n}fr)`).join(' ');
+const at=id=>PROJECTS.findIndex(p=>p.id===id);
+
+// work grid
+$('#grid').innerHTML=HOME.map((row,r)=>{const sum=row.reduce((a,t)=>a+t[1],0);
+  return `<div class="three" style="--c:${cols(row.map(t=>t[1]))}">`+row.map(([id,fr,k,wide])=>{const i=at(id),p=PROJECTS[i];
+    return `<a class="tile${wide?' wide':''}" href="#${id}">${pic(k,fr/sum,ALT[k],r===0)}<span><em>${num(i)}</em>${p.name}</span></a>`}).join('')+'</div>'}).join('');
+
+// index
+const lead={};HOME.flat().forEach(t=>lead[t[0]]=t[2]);
+$('#list').innerHTML=PROJECTS.map((p,i)=>`<li><a href="#${p.id}" data-i="${i}"><em>${num(i)}</em><span>${p.name}</span><span>${p.kind}</span><span>${p.by}</span></a></li>`).join('');
+$('#peek').innerHTML=PROJECTS.map((p,i)=>pic(lead[p.id],.34,'').replace('<img','<img'+(i?'':' class="on"'))).join('');
+const peek=e=>{const a=e.target.closest('a');if(a)$$('#peek img').forEach((m,i)=>m.classList.toggle('on',i==a.dataset.i))};
+$('#list').addEventListener('pointerover',peek);$('#list').addEventListener('focusin',peek);
+
+// blog
+$('#posts').innerHTML=POSTS.map(([n,t,d])=>`<li><a href="https://corricorricorri.com/blog/post${n}.html"><em>[${n}]</em><span>${t}</span><span>${d}</span></a></li>`).join('');
+
+// project pages
+const T={problem:'Problem',process:'Process',result:'Result'};
+$('#projects').innerHTML=PROJECTS.map((p,i)=>{const nx=PROJECTS[(i+1)%PROJECTS.length];
+  const cell=(c,s,share)=>`<div class="cell" style="--s:${s}">${c.map(x=>x.t?`<div class="txt">${x.t.map(t=>`<div><h2 class="lab">${T[t]}</h2><p>${p[t]}</p></div>`).join('')}</div>`
+    :`<figure>${pic(x.k,share,ALT[x.k])}${x.c?`<figcaption>${x.c}</figcaption>`:''}</figure>`).join('')}</div>`;
+  return `<section id="v-${p.id}" data-view="${p.id}" aria-label="${p.name}" hidden><article class="proj"><div class="head"><p>${num(i)}</p><h1>${p.name}</h1><p>${p.intro}</p><p>${p.kind}</p><p>${p.by||''}</p></div><div class="rows">${
+    p.rows.map(r=>`<div class="row">${r.map(c=>cell(c.slice(1),c[0],c[0]/12)).join('')}</div>`).join('')
+  }</div><div class="next"><a href="#${nx.id}">Next <span>${num((i+1)%PROJECTS.length)}</span> <span>${nx.name}</span></a><a href="#work">All work</a></div></article></section>`}).join('');
+
+// the name: on phones it gets as many R's as fill the line, and they run out while the page is moving
+{const bar=$('header'),b=$('.mark b'),phone=matchMedia('(max-width:640px)'),moves=matchMedia('(hover:none),(max-width:640px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');let stop;
+const wide=t=>{const m=document.createElement('span');m.textContent=t;m.style.cssText='position:absolute;visibility:hidden';b.append(m);const w=m.getBoundingClientRect().width;m.remove();return w};
+const fill=()=>{let n=8;if(phone.matches){const c=getComputedStyle(bar),room=bar.clientWidth-2*parseFloat(c.paddingLeft)-wide('CORRI GREENE'),r=wide('R'.repeat(20))/20;n=Math.max(0,Math.floor(room/r));b.style.setProperty('--ls',(room-n*r)/Math.max(1,n)/parseFloat(c.fontSize)+'em')}
+  if(b.children.length!==n)b.innerHTML='CORR'+Array.from({length:n},(_,k)=>`<i style="--n:${k}">R</i>`).join('')+'I GREENE'};
+const rest=()=>bar.classList.remove('run');
+fill();addEventListener('resize',fill);document.fonts&&document.fonts.ready.then(fill);
+addEventListener('scroll',()=>{clearTimeout(stop);if(!moves.matches||calm.matches||scrollY<8||bar.querySelector(':focus-visible'))return rest();bar.classList.add('run');stop=setTimeout(rest,420)},{passive:true})}
+
+// views live on the hash: #work, #index, #info, #contact or a project id
+const views=$$('[data-view]').filter(v=>v.tagName==='SECTION'),keep={};let now=null;
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+let back=false;addEventListener('popstate',()=>back=true);
+const show=()=>{const id=location.hash.slice(1),v=views.find(s=>s.dataset.view===id)||views[0],name=v.dataset.view;
+  if(name===now)return;if(now)keep[now]=lastY;
+  views.forEach(s=>{s.hidden=s!==v;s.classList.toggle('in',s===v&&now!==null)});
+  root.dataset.view=name;$$('.tile.lit').forEach(t=>t.classList.remove('lit'));const pr=at(name)>=0;
+  $$('nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);h===name||(pr&&h==='work')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  scrollTo(0,back&&!clicked?keep[name]||0:0);back=clicked=false;now=name};
+let lastY=0,clicked=false;addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
+// gray grid on touch: a tap shows the color for a beat before the project opens
+const touch=matchMedia('(hover:none)');
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('.tile');if(!a||!touch.matches||root.dataset.grid!=='gray'||a.classList.contains('lit'))return;e.preventDefault();e.stopPropagation();
+  a.classList.add('lit');clicked=true;setTimeout(()=>location.hash=a.getAttribute('href'),450)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){clicked=true;if(a.getAttribute('href')==='#'+now)scrollTo({top:0})}});
+addEventListener('hashchange',show);
+addEventListener('keydown',e=>{const i=at(now);if(i<0||e.metaKey||e.ctrlKey||e.altKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){clicked=true;location.hash=PROJECTS[(i+d+PROJECTS.length)%PROJECTS.length].id}});
+show();
+
+}
+</script>
+</body>
+</html>
